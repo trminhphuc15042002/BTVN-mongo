@@ -1,0 +1,15 @@
+{
+  "name": "btvn-mongo",
+  "version": "1.0.0",
+  "description": "Day 32 + Day 34: CRUD products, orders trên MongoDB (Node thuần)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "setup": "node server/setup-db.js",
+    "test": "node kiem-tra-mongo.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongodb": "^7.9.0"
+  }
+}
