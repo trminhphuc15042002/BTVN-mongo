@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const morgan = require('morgan');
 const { notFound, errorHandler } = require('./middlewares/error-handler');
@@ -9,6 +10,7 @@ const app = express();
 
 app.use(morgan('dev'));
 app.use(express.json());
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.use('/products', productRoutes);
 app.use('/orders', orderRoutes);
