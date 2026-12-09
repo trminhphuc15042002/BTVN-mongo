@@ -45,9 +45,15 @@ async function changeStock(id, change) {
   return findById(id);
 }
 
+async function setImage(id, imageUrl) {
+  const result = await products().updateOne({ _id: toObjectId(id), ...ACTIVE }, { $set: { imageUrl } });
+  if (result.matchedCount === 0) return null;
+  return findById(id);
+}
+
 async function remove(id) {
   const result = await products().updateOne({ _id: toObjectId(id), ...ACTIVE }, { $set: { deleted: true } });
   return result.matchedCount === 1;
 }
 
-module.exports = { findAll, count, findById, create, update, changeStock, remove };
+module.exports = { findAll, count, findById, create, update, changeStock, setImage, remove };

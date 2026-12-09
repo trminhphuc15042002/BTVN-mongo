@@ -1,6 +1,7 @@
 const express = require('express');
 const productController = require('../controllers/product-controller');
 const requireToken = require('../middlewares/require-token');
+const { uploadImage } = require('../middlewares/upload-image');
 
 const router = express.Router();
 
@@ -10,6 +11,7 @@ router.get('/:id', productController.getById);
 router.post('/', requireToken, productController.create);
 router.patch('/:id', requireToken, productController.update);
 router.patch('/:id/stock', requireToken, productController.changeStock);
+router.post('/:id/image', requireToken, uploadImage, productController.uploadImage);
 router.delete('/:id', requireToken, productController.remove);
 
 module.exports = router;

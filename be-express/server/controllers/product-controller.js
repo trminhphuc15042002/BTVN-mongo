@@ -1,3 +1,4 @@
+const fs = require('fs');
 const productRepository = require('../repositories/product-repository');
 
 function bodyError(body) {
@@ -100,6 +101,21 @@ async function changeStock(req, res) {
   res.json(product);
 }
 
+async function uploadImage(req, res) {
+  if (!req.file) {
+    res.status(400).json({ message: 'Cần gửi một file ảnh ở field image' });
+    return;
+  }
+  const product = await productRepository.setImage(req.params.id, `/uploads/${req.file.filename}`);
+  if (!product) {
+    // Multer đã ghi file xuống đĩa trước khi controller chạy: product không có thì xoá file đó đi.
+    await fs.promises.rm(req.file.path, { force: true });
+    res.status(404).json({ message: 'Không có product này' });
+    return;
+  }
+  res.json(product);
+}
+
 async function remove(req, res) {
   const removed = await productRepository.remove(req.params.id);
   if (!removed) {
@@ -109,4 +125,4 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { list, count, getById, create, update, changeStock, remove };
+module.exports = { list, count, getById, create, update, changeStock, uploadImage, remove };
