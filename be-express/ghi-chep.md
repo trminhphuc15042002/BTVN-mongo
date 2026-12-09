@@ -61,3 +61,52 @@ Server chạy ở port 3210 (theo `PORT` trong `.env`), nên chạy script với
 - `node kiem-tra-btvn.js` (bài 2): PASS 9, FAIL 0.
 
 Lúc đầu server không nối được Atlas (`SSL alert number 80`): IP máy chưa có trong Atlas > Security > Database & Network Access > IP Access List. Thêm IP hiện tại vào là nối được. Đổi wifi thì IP đổi, phải thêm lại.
+
+## Output của script chấm
+
+Chạy lúc 13:18 ngày 09/12/2026, Node v24.18.0, server chạy bằng `node server/server.js`, database `express-phuc` trên Atlas.
+
+### `node kiem-tra.js` (bài 1)
+
+```text
+Kiểm tra http://localhost:3210, database "express-phuc"
+
+PASS  1. GET /products: 11 product, không lộ cost  -> 200
+PASS  2. GET /products/count: count 11  -> 200
+PASS  3. GET /products/<id 3>: "Bìa hồ sơ"  -> 200
+PASS  4. GET /products/<id 99>: 404 "Không có product này"  -> 404
+PASS  5. GET /products?limit=2&page=2&sort=price: Bút bi, Hồ dán  -> 200
+PASS  6. GET /products?page=0: 400  -> 400
+PASS  7. POST /products đủ name, price, stock: 201 và DB có product mới  -> 201
+PASS  8. POST /products thiếu stock: 400 "Cần đủ name, price và stock"  -> 400
+PASS  9. POST /products body JSON hỏng: 400, JSON "Body không phải JSON hợp lệ"  -> 400
+PASS  10. DELETE /products/<id 1> không có token: 401 và Bút bi vẫn còn trong DB  -> 401
+PASS  11. DELETE /products/<id 1> có token: 204 và DB đánh dấu deleted true  -> 204
+PASS  12. PATCH /products/<id 11>/stock change -100 (kho còn 10): 409  -> 409
+PASS  13. POST /orders DH-900 mua 2 Bút bi: 201 và Bút bi còn 98  -> 201
+PASS  14. POST /orders trùng mã DH-201 (đã có): 409  -> 409
+PASS  15. GET /orders/<id 201> có token: 200, đơn DH-201  -> 200
+PASS  16. GET /orders/<id 201> không có token: 401  -> 401
+PASS  17. GET /reports/revenue: An 104000, Bình 34000  -> 200
+PASS  18. GET /khong-co: 404, JSON "Không tìm thấy route"  -> 404
+
+PASS 18, FAIL 0.
+```
+
+### `node kiem-tra-btvn.js` (bài 2)
+
+```text
+Kiểm tra bài về nhà trên http://localhost:3210, database "express-phuc"
+
+PASS  1. POST /products/<id 3>/image gửi ảnh PNG, có token: 200, imageUrl /uploads/..., DB lưu imageUrl  -> 200
+PASS  2. GET imageUrl vừa nhận: trả đúng file đã gửi, Content-Type image/png  -> 200
+PASS  3. POST ảnh 2MB: 400, JSON có message  -> 400
+PASS  4. POST file text thay vì ảnh: 400, JSON có message  -> 400
+PASS  5. POST ảnh không có token: 401  -> 401
+PASS  6. POST ảnh cho product <id 99> (không có): 404, không để lại file trong uploads/  -> 404
+PASS  7. GET /products với Origin http://localhost:5173: có Access-Control-Allow-Origin http://localhost:5173  -> 200
+PASS  8. GET /products với Origin http://localhost:4000: không có Access-Control-Allow-Origin  -> 200
+PASS  9. OPTIONS /products (preflight của POST có authorization, content-type): 204 và đủ header cho phép  -> 204
+
+PASS 9, FAIL 0.
+```
