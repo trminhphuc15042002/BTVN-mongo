@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "db": "node db.js",
-    "test": "node --test --test-concurrency=1 test/"
+    "start": "node server/server.js",
+    "test": "node kiem-tra.js",
+    "test:btvn": "node kiem-tra-btvn.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
