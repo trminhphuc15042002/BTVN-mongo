@@ -9,9 +9,9 @@ const { id, recreateCollections, fillSeed } = require('./du-lieu-mau');
 
 const SERVER_DIR = path.resolve(__dirname, process.env.SERVER_DIR || 'server');
 const UPLOAD_DIR = path.join(SERVER_DIR, 'uploads');
-const { MONGO_URL, DB_NAME } = require(path.join(SERVER_DIR, 'config'));
+const { MONGO_URL, DB_NAME, PORT } = require(path.join(SERVER_DIR, 'config'));
 const { setupDb } = require(path.join(SERVER_DIR, 'data-sources', 'setup-db'));
-const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
+const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`;
 const TOKEN = { Authorization: 'Bearer demo-token' };
 const ALLOWED_ORIGIN = 'http://localhost:5173';
 

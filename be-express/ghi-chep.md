@@ -55,7 +55,7 @@ Version đang dùng (`npm ls`): express 5.3.0, morgan 1.12.1, multer 2.5.0, cors
 
 ## Kết quả chấm
 
-Server chạy ở port 3210 (theo `PORT` trong `.env`), nên chạy script với `BASE_URL=http://localhost:3210`.
+Server chạy ở port 3210 (theo `PORT` trong `.env`). Script chấm mặc định gọi `http://localhost:<PORT>` lấy từ `server/config.js`, muốn chạy port khác thì đặt `BASE_URL`.
 
 - `node kiem-tra.js` (bài 1): PASS 18, FAIL 0.
 - `node kiem-tra-btvn.js` (bài 2): PASS 9, FAIL 0.
