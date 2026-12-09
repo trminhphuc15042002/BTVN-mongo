@@ -60,6 +60,10 @@ Server chạy ở port 3210 (theo `PORT` trong `.env`), nên chạy script với
 - `node kiem-tra.js` (bài 1): PASS 18, FAIL 0.
 - `node kiem-tra-btvn.js` (bài 2): PASS 9, FAIL 0.
 
+![Chạy node kiem-tra.js: PASS 18, FAIL 0](docs/pass-bai1.png)
+
+![Chạy node kiem-tra-btvn.js: PASS 9, FAIL 0](docs/pass-bai2.png)
+
 Lúc đầu server không nối được Atlas (`SSL alert number 80`): IP máy chưa có trong Atlas > Security > Database & Network Access > IP Access List. Thêm IP hiện tại vào là nối được. Đổi wifi thì IP đổi, phải thêm lại.
 
 ## Output của script chấm
